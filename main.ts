@@ -1,7 +1,8 @@
 // One-Line Recipe for the Perfect Grilled Cheese Sandwich
 // The trick is the rhythm: on low heat, flip every 30 seconds for
 // 6 minutes, so both crusts turn gold at the same pace the cheese
-// melts. A thin Dijon layer inside cuts the richness.
+// melts. A thin Dijon layer inside cuts the richness, and a 1-minute
+// rest off the heat lets the molten centre set before slicing.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const recipe =
@@ -39,5 +40,9 @@ for (const needle of ["1cm sourdough", "50g sliced Gruyère",
 }
 if (written.length > 200 || /[\r\n]/.test(written)) {
   throw new Error("read-back check failed: length or line count");
+}
+// One sentence only: exactly one full stop, at the very end.
+if (!written.endsWith(".") || written.slice(0, -1).includes(".")) {
+  throw new Error("read-back check failed: not exactly one sentence");
 }
 console.log(`wrote ${written.length} characters to ${outputDir}/entry.txt`);
